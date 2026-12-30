@@ -5,6 +5,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<Version>4.1.0</Version>
+		<RepositoryUrl>https://github.com/CodeQuality-Uyu/authentication-provider-sdk</RepositoryUrl>
 	</PropertyGroup>
 
 	<ItemGroup>
