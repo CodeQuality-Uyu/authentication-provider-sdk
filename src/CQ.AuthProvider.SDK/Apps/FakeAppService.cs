@@ -81,4 +81,7 @@ internal sealed class FakeAppService : IAppService
 
         return Task.FromResult(fakeApp);
     }
+
+    public Task UpdateLogoAsync(Guid id, UpdateAppLogoArgs args, AccountLogged accountLogged)
+        => Task.CompletedTask;
 }

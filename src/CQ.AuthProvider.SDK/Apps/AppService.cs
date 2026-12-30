@@ -45,4 +45,39 @@ internal sealed class AppService(
 
         return response;
     }
+
+    public async Task UpdateLogoAsync(Guid id, UpdateAppLogoArgs args, AccountLogged accountLogged)
+    {
+        var colorKey = await UploadAsync(id, args.Color, accountLogged).ConfigureAwait(false);
+        var lightKey = await UploadAsync(id, args.Light, accountLogged).ConfigureAwait(false);
+        var darkKey = await UploadAsync(id, args.Dark, accountLogged).ConfigureAwait(false);
+
+        await authProviderWebApi
+            .PatchAsync(
+                $"apps/{id}/logo",
+                new { colorKey, lightKey, darkKey },
+                [new("Authorization", accountLogged.Token)])
+            .ConfigureAwait(false);
+    }
+
+    private async Task<string?> UploadAsync(Guid appId, LogoFile? file, AccountLogged accountLogged)
+    {
+        if (file is null)
+        {
+            return null;
+        }
+
+        var blob = await authProviderWebApi
+            .PostAsync<BlobUploadReserved>(
+                "blobs",
+                new { appId, contentType = file.ContentType },
+                [new("Authorization", accountLogged.Token)])
+            .ConfigureAwait(false);
+
+        await authProviderWebApi
+            .UploadAsync(blob.WriteUrl, file.Content, file.ContentType)
+            .ConfigureAwait(false);
+
+        return blob.Key;
+    }
 }
