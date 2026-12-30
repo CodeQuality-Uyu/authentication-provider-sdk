@@ -11,4 +11,10 @@ public interface IAppService
     Task<AppDetailedInfo> GetByIdAsync(Guid id, AccountLogged accountLogged);
 
     Task<AppDetailedInfo> GetByIdWithSubscriptionAsync(Guid id);
+
+    /// <summary>
+    /// Uploads the logos of <paramref name="args"/> and sets them in the app. The account must
+    /// belong to the app and have the <c>update-app</c> permission.
+    /// </summary>
+    Task UpdateLogoAsync(Guid id, UpdateAppLogoArgs args, AccountLogged accountLogged);
 }
